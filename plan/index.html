@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 양식 : web-final/plan/index.html
+  1. 이 파일을 내 web-final 저장소의 plan 폴더 안에 둡니다(주소 https://내아이디.github.io/web-final/plan/).
+  2. TODO 주석이 붙은 곳마다, 노란 점선 상자(class="todo")를 지우고 내 내용을 씁니다.
+     (VS Code 확장 Todo Tree를 쓰면 TODO 줄이 한 목록으로 모입니다. 없으면 Ctrl+Shift+F로 TODO 검색)
+  3. 끝낸 TODO 주석 줄과 노란 상자는 지웁니다. 노란 상자가 남아 있으면 화면 맨 위에 "남은 TODO" 띠가 보입니다.
+  4. 그림 파일(call.png, sketch-board.jpg, sketch-plusone.jpg)은 이 index.html과 같은 plan 폴더에 넣습니다.
+     파일 이름이 src와 똑같으면 저절로 보입니다(대소문자와 확장자까지 같게).
+  5. 일곱 항목의 번호와 순서는 바꾸지 않습니다. 색과 글꼴 같은 디자인은 바꿔도 됩니다.
+  6. 대표 요청 주소의 키 자리에는 대문자 KEY라고 적습니다. 실제 키는 keys.js 한 곳에만 둡니다.
+  7. 다 쓰면 커밋, 동기화 ⇒ 13주차 수업 시작 전까지 저장소 주소와 기획서 주소를 LMS 과제로 제출합니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO 기획서 0: title의 "내 사이트 이름"을 내 사이트 이름으로 바꾸기 -->
+  <title>기획서 : 내 사이트 이름</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <!-- TODO 기획서 0: 내 사이트 이름과 내 기획서 주소(내아이디 자리에 내 GitHub 아이디) -->
+    <p> 색의 미장센  / https://ghjkopt.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <!-- TODO 기획서 1: 이름, GitHub 아이디(소문자), 사이트 이름 -->
+      <ul>
+        <li>이름 : 김수연 </li>
+        <li>GitHub 아이디 : ghjkopt </li>
+        <li>사이트 이름 : 색의 미장센 </li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <!-- TODO 기획서 2: 누구를 위한 사이트인지 한 줄, 보드와 박스오피스와 상세에 보여 줄 것 -->
+      <p><b>한 줄</b> : 영화에서 영감과 미감을 얻고 느끼고 싶은 사람들을 위한 사이트</p>
+      <ul>
+        <li>보드 : 선정한 영화, 영화 포스터, 평점 배지, 검색, 정렬, 찜 </li>
+        <li>박스오피스 : TODO 박스오피스에 보여 줄 것(예: 어제 순위 10편과 포스터)</li>
+        <li>상세 : 감독, 장르, 개봉국가, 상영시간, 줄거리</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <!-- TODO 기획서 3: 플러스원 페이지 이름, 한 줄 소개, 쓰는 API 표 -->
+      <h2>3. 플러스원 페이지 : 함께 듣는 영화 ost</h2>
+      <p> 위에 선정 된 영화들의 ost를 사이트에서 레코드 화면으로 들을 수 있고, 장르별,분위기별 태그 검색 기능, 찜 기능과 찜만 모아서 보기 기능 </p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <!-- TODO 기획서 3: API 한 개 = tr 한 줄. 두 개 이상이면 이 tr을 복사해 늘림 -->
+          <!-- 대표 요청 주소의 키 자리는 대문자 KEY. 키 발급 상태는 받음, 신청함(승인 대기), 필요 없음(키 없는 보조 API) 중 하나 -->
+          <tr>
+            <td> YouTube Data API v3 </td>
+            <td> 구글 </td>
+            <td><code> https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&q=Atonement%20soundtrack&key=KEY </code></td>
+            <td><code> YouTube_key</code></td>
+            <td> TODO 받음 / 신청함(승인 대기)</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <!-- TODO 기획서 4: 주소창에서 대표 요청 주소를 부른 화면을 캡처해 plan 폴더에 call.png로 저장 -->
+      <figure>
+        <div class="shot">
+          <!-- TODO 기획서 4: 주소 줄에는 내가 부른 주소를 쓰되 키 자리는 KEY -->
+          <div class="bar">>https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&q=Atonement%20soundtrack&key=KEY</div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : 검색어를 넣으면 유튜브 영상 정보가 뜨는데 안 넣어서 안 뜸, 키를 넣을 시 정상작동</figcaption>
+      </figure>
+      <!-- TODO 기획서 4: 안내문 9.5절 카탈로그 밖 API를 쓸 때만 아래 figure를 남기고 console.png를 넣음. 카탈로그 안 API만 쓰면 아래 figure를 통째로 지움 -->
+      <figure>
+        <img src="console.png" alt="콘솔 fetch 성공 화면">
+        <figcaption>console.png : TODO 카탈로그 밖 API일 때만, 개발자 도구 Console에서 fetch로 부른 응답이 빨간 오류 없이 보이는 화면</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <!-- TODO 기획서 5: 보드와 플러스원 페이지 스케치 2장(손그림 사진도 됨). jpg가 아니면 src의 확장자를 바꿈 -->
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpge" alt="보드 화면 스케치">
+          <figcaption>보드 : 보드는 기존의 작업물을 거의 이어서 작업, 찜만 보기 기능 추가</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpge" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 함께 듣는 영화 ost 추가, 상단에 레코드로 재생중인 음악 플레이, 검색 및 ost에 분위기 장르 태그를 추가 및 검색에 용이, 찜만 모아서 보기 기능</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <!-- TODO 기획서 6: 내 플러스원을 누구에게 보낼지, 왜 쓸모 있는지, 받고 싶은 페이지 아이디어 -->
+      <ul>
+        <li>누구에게 : 영화에서 영감을 받고 싶은 사람들 </li>
+        <li>왜 쓸모 : 영화 정보와 분위기에 맞는 ost를 같이 감상할 수 있고 맘에 드는 곡을 저장까지 가능 </li>
+        <li>받고 싶은 페이지 : 감독의 다른 작품들 </li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <!-- TODO 기획서 7: 주차별 할 일과, 실제로 일어날 수 있는 일 ⇒ 그때 할 행동(예: 정보나루 승인이 늦으면 식약처 레시피로 바꾼다) -->
+      <ul>
+        <li>일정 : TODO 13주차 기본 뼈대 구현 / 14주차 디테일 추가및 보완 / 15주차 최종 확인 및 점검</li>
+        <li>위험 1 ⇒ 계획 일부 수정 할 수도 있음 </li>
+        <li>위험 2 ⇒ 시간이 부족하다면 축약 </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
