@@ -3,31 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>영화의 선율</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>영화 듣기</title>
   <link rel="stylesheet" href="../../common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 공용 헤더: common.js가 채웁니다(받는 사람의 사이트에서는 그 사람의 서비스 이름과 메뉴) -->
+  <!-- 공용 헤더 -->
   <header id="site-header"></header>
 
   <main>
-    <h1>영화의 선율</h1>
-    <!-- 입력이 필요하면 여기에 둡니다(예: <input id="q" type="search">). 이벤트는 app.js에서 addEventListener로 -->
+    <section class="intro">
+      <p class="subtitle">ORIGINAL SOUNDTRACK</p>
+      <h1>영화 듣기</h1>
+      
+    </section>
 
-    <!-- 결과 칸: app.js가 API 결과를 넣습니다(상태 문구는 setState가 이 바로 위에 넣음) -->
-    <section id="result" class="result"></section>
+    <!-- 검색 및 태그 -->
+    <section class="toolbar">
+      <div class="search-box">
+        <input id="q" type="search"
+          placeholder="영화 제목 또는 OST를 검색하세요">
+        <button id="searchBtn">검색</button>
+      </div>
+
+      <!-- 태그 분류 -->
+      <div id="tags" class="tags">
+        <div class="tag-group">
+          <span class="tag-label">분위기</span>
+
+          <button class="tag active" data-group="mood"
+            data-value="">전체</button>
+
+          <button class="tag" data-group="mood"
+            data-value="romantic">#낭만적인</button>
+
+          <button class="tag" data-group="mood"
+            data-value="melancholic">#처연한</button>
+
+          <button class="tag" data-group="mood"
+            data-value="dreamy">#몽환적인</button>
+
+          <button class="tag" data-group="mood"
+            data-value="lyrical">#서정적인</button>
+
+          <button class="tag" data-group="mood"
+            data-value="epic">#웅장한</button>
+
+          <button class="tag" data-group="mood"
+            data-value="peaceful">#고요한</button>
+        </div>
+
+        <div class="tag-group">
+          <span class="tag-label">장르</span>
+
+          <button class="tag active" data-group="genre"
+            data-value="">전체</button>
+
+          <button class="tag" data-group="genre"
+            data-value="classical">#클래식</button>
+
+          <button class="tag" data-group="genre"
+            data-value="jazz">#재즈</button>
+
+          <button class="tag" data-group="genre"
+            data-value="piano">#피아노</button>
+
+          <button class="tag" data-group="genre"
+            data-value="strings">#현악기</button>
+
+          <button class="tag" data-group="genre"
+            data-value="orchestral">#오케스트라</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OST 재생 영역 -->
+    <section class="player-section">
+      <div class="record-player">
+        <div id="record" class="record">
+          <div class="record-label"></div>
+        </div>
+        <div class="tonearm"></div>
+      </div>
+
+      <div class="player-info">
+        <p class="subtitle">NOW PLAYING</p>
+        <h2 id="playingTitle">음악을 선택하세요</h2>
+
+        <div class="video-box">
+          <div id="player"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 검색 결과 -->
+    <section class="result-section">
+      <div class="section-heading">
+        <h2>영화 OST</h2>
+        <span id="count">0곡</span>
+      </div>
+
+      <section id="result" class="result"></section>
+    </section>
+
+    <!-- 찜 목록 -->
+    <section class="liked-section">
+      <div class="section-heading">
+        <h2>나의 OST 컬렉션</h2>
+        <span id="likeCount">0곡</span>
+      </div>
+
+      <section id="likedList" class="result"></section>
+    </section>
   </main>
 
-  <!-- 공용 푸터: common.js가 TMDB 고지를 채우고, 아래 출처 한 줄은 그대로 남습니다 -->
+  <!-- 공용 푸터 -->
   <footer id="site-footer">
     <p>자료 출처: YouTube Data API v3</p>
   </footer>
 
-  <!-- 공용 파일은 맨 위 폴더의 것을 ../../로 부릅니다(내 폴더에 복사하지 않음). 키는 내 폴더의 keys.js -->
+  <!-- 공용 파일 및 API 키 -->
   <script src="../../config.js"></script>
   <script src="keys.js"></script>
   <script src="../../common.js"></script>
+
+  <!-- 페이지 기능 및 YouTube 재생 API -->
   <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

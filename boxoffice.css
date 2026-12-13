@@ -1,5 +1,37 @@
-/* boxoffice.css : 박스오피스(boxoffice.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. 내 사이트의 카드 디자인에 맞춰 바꿔 쓰세요. */
+/* boxoffice.css : 박스오피스(boxoffice.html) 전용 모양입니다. */
+
+:root {
+  --bg: #121110;
+  --surface: #1D1B19;
+  --text: #EAE4D9;
+  --muted: #A39B8E;
+  --line: #38332D;
+  --accent: #C5AA78;
+  --badge: #723743;
+  --error: #E59A9A;
+  --banner: #302821;
+}
+
+body {
+  color-scheme: dark;
+}
+
+/* 공용 헤더 및 푸터 색상 */
+
+#site-header,
+#site-footer {
+  background: #0C0B0A;
+}
+
+.site-name {
+  color: var(--accent);
+}
+
+/* 페이지 제목 */
+
+main h1 {
+  color: var(--accent);
+}
 
 .bo-note {
   margin: 0 0 12px;
@@ -7,6 +39,7 @@
 }
 
 /* 순위 목록: 한 줄에 순위, 표지, 글. 좁은 화면에서도 가로 스크롤 없음 */
+
 .boxoffice {
   display: grid;
   gap: 10px;
@@ -25,14 +58,20 @@
   background: var(--surface);
 }
 
+.bo-item:hover {
+  border-color: var(--accent);
+}
+
 .bo-rank {
   flex: 0 0 2rem;
   font-size: 1.4rem;
   font-weight: 700;
   text-align: center;
+  color: var(--accent);
 }
 
-/* 표지 칸: 지금은 대체 표지, 영화 포스터 매칭을 하면 <img class="poster">가 들어감 */
+/* 표지 칸: 지금은 대체 표지, 영화 포스터 매칭을 하면 img가 들어감 */
+
 .bo-poster {
   flex: 0 0 64px;
   overflow: hidden;
@@ -41,17 +80,20 @@
 
 .bo-poster .poster-fallback {
   font-size: 1.5rem;
+  background: #25201C;
+  color: var(--muted);
 }
 
 .bo-info {
   flex: 1;
-  min-width: 0;          /* 긴 영화 제목이 줄을 바꾸게 */
+  min-width: 0;
 }
 
 .bo-info h2 {
   margin: 0 0 2px;
   font-size: 1.05rem;
   line-height: 1.35;
+  color: var(--text);
 }
 
 .bo-info p {
@@ -62,4 +104,5 @@
 
 .bo-change {
   font-weight: 600;
+  color: var(--accent);
 }

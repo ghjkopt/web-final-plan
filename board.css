@@ -1,7 +1,64 @@
-/* board.css : 보드(index.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. #1의 카드와 격자 디자인으로 바꿔 쓰세요(.card, .badge, .poster-fallback 등). */
+
+/* board.css : 보드(index.html) 전용 모양입니다. */
+
+:root {
+  --bg: #121110;
+  --surface: #1D1B19;
+  --text: #EAE4D9;
+  --muted: #A39B8E;
+  --line: #38332D;
+  --accent: #C5AA78;
+  --badge: #723743;
+  --error: #E59A9A;
+  --banner: #302821;
+}
+
+body {
+  color-scheme: dark;
+}
+
+/* 공용 헤더 및 푸터 색상 */
+
+#site-header,
+#site-footer {
+  background: transparent;
+}
+
+.site-name {
+  color: var(--accent);
+}
+
+/* 페이지 제목 */
+
+main h1 {
+  color: var(--accent);
+}
+
+/* 검색창 및 선택창 */
+
+input,
+select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  background: #723743;
+  color: var(--text);
+  border: 1px solid #723743;
+}
+
+button:hover {
+  background: #884654;
+}
 
 /* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
+
 .board {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
@@ -9,6 +66,7 @@
 }
 
 /* 카드 한 장(카드 전체가 상세로 가는 링크) */
+
 .card {
   position: relative;
   display: block;
@@ -25,10 +83,11 @@
   border-color: var(--accent);
 }
 
-.card h2 {
+.card h3 {
   margin: 8px 10px 2px;
   font-size: 1rem;
   line-height: 1.35;
+  color: var(--text);
 }
 
 .card .year {
@@ -38,6 +97,7 @@
 }
 
 /* 평점 배지(포스터 오른쪽 위) */
+
 .badge {
   position: absolute;
   top: 8px;
@@ -45,7 +105,60 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--badge);
-  color: #ffffff;
+  color: var(--text);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+/* 포스터 대체 표지 */
+
+.poster-fallback {
+  background: #25201C;
+  color: var(--muted);
+}
+
+/* 검색 및 정렬 */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+
+.toolbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  cursor: pointer;
+}
+
+.card .info {
+  padding-bottom: 10px;
+}
+
+/* 찜 버튼 */
+
+.card .like {
+  margin: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.card .like.liked {
+  color: #C87989;
 }

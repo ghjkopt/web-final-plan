@@ -1,15 +1,50 @@
-/* detail.css : 상세(detail.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. #1의 상세 페이지 디자인으로 바꿔 쓰세요. */
+
+/* detail.css : 상세(detail.html) 전용 모양입니다. */
+
+:root {
+  --bg: #121110;
+  --surface: #1D1B19;
+  --text: #EAE4D9;
+  --muted: #A39B8E;
+  --line: #38332D;
+  --accent: #C5AA78;
+  --badge: #723743;
+  --error: #E59A9A;
+  --banner: #302821;
+}
+
+body {
+  color-scheme: dark;
+}
+
+/* 공용 헤더 및 푸터 색상 */
+
+#site-header,
+#site-footer {
+  background: #0C0B0A;
+}
+
+.site-name {
+  color: var(--accent);
+}
+
+/* 돌아가기 */
 
 .back {
   margin: 16px 0 0;
 }
 
+.back a {
+  color: var(--accent);
+}
+
 /* 영화 정보: 좁은 화면은 위아래로, 640px 이상은 포스터 왼쪽 + 글 오른쪽 */
+
 #detail {
   display: grid;
   gap: 16px;
   margin-top: 16px;
+  color: var(--text);
 }
 
 #detail .poster,
@@ -18,8 +53,22 @@
   border-radius: 10px;
 }
 
+#detail .poster-fallback {
+  background: #25201C;
+  color: var(--muted);
+}
+
 #detail h1 {
   margin-top: 0;
+  color: var(--accent);
+}
+
+#detail h2 {
+  color: var(--accent);
+}
+
+#detail p {
+  color: var(--text);
 }
 
 @media (min-width: 640px) {

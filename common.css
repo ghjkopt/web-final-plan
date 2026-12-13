@@ -1,3 +1,4 @@
+
 /* common.css : 모든 페이지(내 페이지, PR로 받은 동료 페이지)가 함께 쓰는 기본 모양입니다. 고치지 않습니다.
    페이지마다 다른 모양은 그 페이지의 CSS(board.css, detail.css, boxoffice.css, pages/아이디/style.css)에 씁니다
    (이 파일보다 나중에 읽혀 덮어씀). 색을 바꾸려면 그 CSS에 :root { --accent: #c2410c; }처럼 변수를 다시 적습니다. */
