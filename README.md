@@ -1,7 +1,7 @@
-# 사이트 이름
+# 영화 상영관
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
+- 한 줄 소개 : 영화를 깊게 느끼고 즐기고 싶은 사람들에게. 
+- 만든 사람 : ghjkopt
 - 사이트 주소 : https://내아이디.github.io/web-final/
 - 저장소 주소 : https://github.com/내아이디/web-final
 - Velog 글 : https://velog.io/@내아이디/...
