@@ -43,7 +43,7 @@ function renderCards(list) {
     const poster = m.poster ? `<img class="poster" src="${escapeHTML(posterUrl(m.poster,"w342"))}" alt="${escapeHTML(m.title)} 포스터">` : `<div class="poster-fallback">${escapeHTML(m.title[0] || "?")}</div>`;
     const rating = m.rating > 0 ? m.rating.toFixed(1) : "평점 없음";
     const heart = liked.includes(m.id) ? "like liked" : "like";
-    card.innerHTML = `${poster}<span class="badge">${rating}</span><div class="info"><h3><a href="detail.html?id=${Number(m.id)}">${escapeHTML(m.title)}</a></h3><p class="year">${m.year || "개봉일 미정"}</p><button type="button" class="${heart}" aria-label="찜" aria-pressed="${liked.includes(m.id)}">♥</button></div>`;
+    card.innerHTML = `${poster}<span class="badge">${rating}</span><div class="info"><h3>${escapeHTML(m.title)}</h3><p class="year">${m.year || "개봉일 미정"}</p><button type="button" class="${heart}" aria-label="찜" aria-pressed="${liked.includes(m.id)}">♥</button></div>`;
     board.append(card);
   }
   setState(board,list.length ? "done" : "empty",list.length ? "" : "조건에 맞는 영화가 없습니다.");

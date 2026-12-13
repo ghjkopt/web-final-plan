@@ -8,43 +8,50 @@
   <link rel="stylesheet" href="board.css">
 </head>
 <body>
-  <!-- 공용 헤더: common.js가 서비스 이름과 메뉴를 채웁니다(이름은 config.js) -->
+
+  <!-- 공용 헤더: common.js가 서비스 이름과 메뉴를 채웁니다 -->
   <header id="site-header"></header>
 
   <main>
     <h1>지금 상영 중</h1>
 
     <div class="toolbar">
+
+      <!-- 필수 2: 요청을 바꾸는 검색 -->
       <input id="q" type="search" placeholder="영화 제목 검색">
 
+      <!-- 필수 3: 정렬 2가지 이상 -->
       <label for="sort">정렬</label>
-
       <select id="sort">
         <option value="rating">평점순</option>
         <option value="date">최신 개봉순</option>
         <option value="title">제목 가나다순</option>
       </select>
 
+      <!-- 필수 5: 편수와 찜 개수 -->
       <p>
         <span id="count"></span>,
         찜 <span id="likeCount">0</span>편
       </p>
 
+      <!-- 필수 5: 찜 모두 지우기 -->
       <button id="clearLiked" type="button">찜 모두 지우기</button>
+
     </div>
 
     <!-- 상태 문구(로딩, 빈 결과, 오류)는 setState가 보드 바로 위에 만들어 넣습니다 -->
     <section id="board" class="board"></section>
   </main>
 
-  <!-- 공용 푸터: common.js가 TMDB 고지를 채웁니다. 이 페이지에 다른 자료를 쓰면 그 출처를 이 안에 한 줄 더 씁니다 -->
+  <!-- 공용 푸터: common.js가 TMDB 고지를 채웁니다 -->
   <footer id="site-footer"></footer>
 
-  <!-- 순서: 설정 ⇒ 키(keys.js의 키가 비면 샘플 모드) ⇒ 샘플 ⇒ 공용 도구 ⇒ 이 페이지 -->
+  <!-- 순서: 설정 ⇒ 키 ⇒ 샘플 ⇒ 공용 도구 ⇒ 이 페이지 -->
   <script src="config.js"></script>
   <script src="keys.js"></script>
   <script src="sample.js"></script>
   <script src="common.js"></script>
   <script src="board.js"></script>
+
 </body>
 </html>
