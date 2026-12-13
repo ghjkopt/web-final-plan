@@ -3,7 +3,6 @@
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
 
-// detail.js : 주소의 id로 영화 한 편 불러오기(두 번째 호출, board.js의 기본형과 같은 짜임)
 async function loadDetail() {
   const detail = document.getElementById("detail");
   const id = getParam("id");   // detail.html?id=영화번호 의 번호(글자)
@@ -20,12 +19,16 @@ async function loadDetail() {
     // 포스터가 없으면 대체 표지(제목 첫 글자)
     let poster = `<div class="poster-fallback">${escapeHTML(movie.title[0])}</div>`;
     if (movie.poster !== null) {
-      poster = `<img class="poster" src="${posterUrl(movie.poster, "w342")}" alt="${escapeHTML(movie.title)} 포스터">`;
+      poster = `<img class="poster" src="${posterUrl(movie.poster, "w500")}" alt="${escapeHTML(movie.title)} 포스터">`;
     }
     detail.innerHTML = `
       ${poster}
       <div class="info">
         <h1>${escapeHTML(movie.title)}</h1>
+        <p>개봉 ${escapeHTML(movie.date || "정보 없음")} · ${movie.rating > 0 ? movie.rating.toFixed(1) : "평점 없음"}</p>
+        <p>장르 ${escapeHTML((data.genres || []).map(g=>g.name).join(", ") || "정보 없음")}</p>
+        <p>상영시간 ${data.runtime > 0 ? Number(data.runtime)+"분" : "정보 없음"}</p>
+        <p>${escapeHTML(movie.overview)}</p>
       </div>`;
     // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
   } catch (err) {
